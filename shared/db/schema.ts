@@ -58,11 +58,6 @@ export const knowledgeChunks = pgTable('knowledge_chunks', {
   chunkIndex: integer('chunk_index').notNull(),
   locale: localeEnum('locale').default('en').notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull()
-}, (table) => {
-  return {
-    // Indexes on vectors require using specific operators (like vector_cosine_ops)
-    embeddingIndex: index('embedding_idx').on(table.embedding)
-  };
 });
 
 // 4. Deployed Agents Table

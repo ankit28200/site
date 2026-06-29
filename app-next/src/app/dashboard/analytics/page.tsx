@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { db } from '../../../../../shared/db/index';
 import { users, apiUsageLogs } from '../../../../../shared/db/schema';
 import { eq, desc, sql, and, gt } from 'drizzle-orm';
+import UsageChart from './UsageChart';
 
 export const metadata: Metadata = {
   title: 'API Analytics - SiteGPT',
@@ -58,6 +59,37 @@ export default async function AnalyticsPage() {
   const dailyCap = role === 'free_tier' ? 1000 : null;
   const monthlyCap = role === 'growth_tier' ? 100000 : null;
 
+  // Daily token usage query for last 30 days
+  const dailyLogs = await db
+    .select({
+      day: sql<string>`DATE_TRUNC('day', ${apiUsageLogs.timestamp})`,
+      tokens: sql<number>`COALESCE(SUM(${apiUsageLogs.tokensUsed}), 0)`,
+    })
+    .from(apiUsageLogs)
+    .where(and(eq(apiUsageLogs.userId, userRow.id), gt(apiUsageLogs.timestamp, thirtyDaysAgo)))
+    .groupBy(sql`DATE_TRUNC('day', ${apiUsageLogs.timestamp})`)
+    .orderBy(sql`DATE_TRUNC('day', ${apiUsageLogs.timestamp}) ASC`);
+
+  // Fill in missing days with 0 usage for visual continuity
+  const dailyMap = new Map<string, number>();
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 24 * 3600 * 1000);
+    const dateStr = d.toISOString().split('T')[0];
+    dailyMap.set(dateStr, 0);
+  }
+
+  dailyLogs.forEach(row => {
+    if (row.day) {
+      const dateStr = new Date(row.day).toISOString().split('T')[0];
+      dailyMap.set(dateStr, Number(row.tokens || 0));
+    }
+  });
+
+  const chartData = Array.from(dailyMap.entries()).map(([date, tokens]) => ({
+    date,
+    tokens,
+  }));
+
   return (
     <div className="flex flex-col gap-xl max-w-5xl">
       {/* Header */}
@@ -104,6 +136,9 @@ export default async function AnalyticsPage() {
           </div>
         ))}
       </div>
+
+      {/* Daily trend visualization */}
+      <UsageChart data={chartData} />
 
       {/* Provider breakdown */}
       {monthlyByProvider.length > 0 && (
