@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScanWizard from '../../components/ScanWizard';
+---
+
+<BaseLayout 
+  title="Semantic Structure Auditor - SiteGPT" 
+  description="Ensure your HTML layout is parseable for AI spiders like GPTBot and ClaudeBot."
+  softwareApplication="Semantic Structure Auditor"
+>
+  <section class="relative overflow-hidden py-4xl bg-canvas border-b border-hairline">
+    <div class="absolute top-[-20%] left-1/4 w-[600px] h-[300px] mesh-gradient-backdrop opacity-40 rounded-full" />
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-xs py-xxs rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link">
+        <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse" />
+        Semantic structure auditor
+      </div>
+      <h1 class="font-display-xl text-ink max-w-3xl">
+        Audit Markup Readability for AI Scrapers.
+      </h1>
+      <p class="font-body-lg text-body max-w-2xl">
+        Analyze semantic article headers, list nesting, and metadata tags for crawler extraction.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg">
+      <ScanWizard client:load />
+    </div>
+  </section>
+
+  <!-- Internal Tool Linking Cluster -->
+  <section class="py-xl bg-canvas-soft-2 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col sm:flex-row items-center justify-between gap-md text-caption text-mute">
+      <div class="font-caption-mono uppercase tracking-wider">Related Diagnostic Tools:</div>
+      <div class="flex flex-wrap gap-md font-body-sm">
+        <a href="/tools/seo-audit-scanner" class="text-body hover:text-link transition-colors">SEO Audit Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/citation-scanner" class="text-body hover:text-link transition-colors">AI Citation Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/keyword-deficit" class="text-body hover:text-link transition-colors">LLM Keyword Deficit Checker</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

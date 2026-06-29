@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Free Robots.txt Tester - Check Crawler Accessibility for AI Bots | SiteGPT" 
+  description="Test your robots.txt file against Googlebot, GPTBot, ClaudeBot, and PerplexityBot. Free robot.txt validator and SEO crawler accessibility checker."
+  softwareApplication="Robots.txt Tester"
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-4xl bg-canvas border-b border-hairline">
+    <div class="absolute top-[-20%] left-1/4 w-[600px] h-[300px] mesh-gradient-backdrop opacity-40 rounded-full" />
+    
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-xs py-xxs rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link">
+        <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse" />
+        Free robots.txt checker
+      </div>
+      
+      <h1 class="font-display-xl text-ink max-w-3xl">
+        Free Robots.txt Tester — Check Crawler Accessibility for AI Bots.
+      </h1>
+      
+      <p class="font-body-lg text-body max-w-2xl">
+        Validate your robots.txt rules against Googlebot, GPTBot, ClaudeBot, and PerplexityBot. 
+        See exactly which paths are blocked or allowed before your next crawl budget cycle.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Tester Section -->
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[900px] mx-auto px-lg flex flex-col gap-lg">
+      
+      <!-- Tester Form -->
+      <div class="bg-canvas border border-hairline rounded-lg p-lg shadow-subtle">
+        <div class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="website-url" class="font-body-sm-strong text-ink">Website URL</label>
+            <input id="website-url" type="url" placeholder="https://example.com" class="w-full h-10 px-sm border border-hairline rounded-xs font-body-sm text-ink bg-canvas-soft focus:outline-none focus:ring-2 focus:ring-link focus:border-transparent transition-shadow" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="user-agent" class="font-body-sm-strong text-ink">User-Agent</label>
+              <select id="user-agent" class="w-full h-10 px-sm border border-hairline rounded-xs font-body-sm text-ink bg-canvas-soft focus:outline-none focus:ring-2 focus:ring-link focus:border-transparent transition-shadow">
+                <option value="Googlebot">Googlebot</option>
+                <option value="GPTBot">GPTBot (OpenAI)</option>
+                <option value="ClaudeBot">ClaudeBot (Anthropic)</option>
+                <option value="PerplexityBot">PerplexityBot</option>
+                <option value="*">All (wildcard)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="path" class="font-body-sm-strong text-ink">Path to Test</label>
+              <input id="path" type="text" placeholder="/" value="/" class="w-full h-10 px-sm border border-hairline rounded-xs font-body-sm text-ink bg-canvas-soft focus:outline-none focus:ring-2 focus:ring-link focus:border-transparent transition-shadow" />
+            </div>
+          </div>
+
+          <button class="h-10 px-md bg-primary text-on-primary font-body-sm-strong rounded-xs hover:opacity-90 transition-opacity self-start">
+            Test Access
+          </button>
+        </div>
+      </div>
+
+      <!-- Example robots.txt Display -->
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-sm text-ink">Example robots.txt</h3>
+        <div class="bg-canvas-soft-2 border border-hairline rounded-md p-md overflow-x-auto">
+          <pre class="font-code text-sm text-ink leading-relaxed whitespace-pre">User-agent: GPTBot
+Disallow: /
+Allow: /blog/
+Allow: /about/
+Crawl-delay: 10
+
+User-agent: ClaudeBot
+Disallow: /private/
+Disallow: /api/
+Allow: /public/
+Crawl-delay: 5
+
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 2
+
+User-agent: PerplexityBot
+Disallow: /search/
+Disallow: /checkout/
+Crawl-delay: 20
+
+User-agent: *
+Disallow: /admin/
+Disallow: /wp-admin/</pre>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div class="bg-canvas border border-hairline rounded-lg p-lg shadow-subtle">
+        <h3 class="font-display-sm text-ink mb-md">Test Result</h3>
+        
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between py-xs px-sm bg-success/5 border border-success/20 rounded-xs">
+            <span class="font-body-sm text-ink">Googlebot access to <code class="font-code text-sm text-ink">/blog/</code></span>
+            <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-pill-sm font-caption-mono text-white bg-success text-on-primary">Allowed</span>
+          </div>
+          
+          <div class="flex items-center justify-between py-xs px-sm bg-error-soft border border-error/20 rounded-xs">
+            <span class="font-body-sm text-ink">GPTBot access to <code class="font-code text-sm text-ink">/</code></span>
+            <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-pill-sm font-caption-mono text-white bg-error">Blocked</span>
+          </div>
+          
+          <div class="flex items-center justify-between py-xs px-sm bg-warning-soft border border-warning/20 rounded-xs">
+            <span class="font-body-sm text-ink">ClaudeBot access to <code class="font-code text-sm text-ink">/api/</code></span>
+            <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-pill-sm font-caption-mono text-white bg-warning">Blocked</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Educational Content -->
+  <section class="py-4xl bg-canvas">
+    <div class="max-w-[900px] mx-auto px-lg flex flex-col gap-xl">
+      
+      <!-- Main explanation -->
+      <div class="flex flex-col gap-sm">
+        <h2 class="font-display-lg text-ink">Why robots.txt Matters for AI Crawler Accessibility</h2>
+        <p class="font-body-sm text-body leading-relaxed">
+          A properly configured <code class="font-code text-sm text-ink">robots.txt</code> file is the first gatekeeper between your site and the growing 
+          ecosystem of AI crawlers. As LLM providers like OpenAI (GPTBot), Anthropic (ClaudeBot), 
+          and Perplexity (PerplexityBot) scale their indexing pipelines, your robots.txt directives 
+          directly determine which content these models can train on or cite in search results.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Using a <strong>robots.txt checker</strong> helps you audit your existing rules before you 
+          accidentally block valuable AI referral traffic — or inadvertently allow sensitive 
+          pages to be scraped. This <strong>free robot.txt validator</strong> simulates how each 
+          major crawler interprets your directives so you can make informed decisions.
+        </p>
+      </div>
+
+      <!-- AI Crawler Tips Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <div class="border border-hairline rounded-md p-md bg-canvas-soft">
+          <div class="flex items-center gap-xs mb-xs">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-xs bg-violet-soft text-violet font-caption-mono font-bold text-[10px]">O</span>
+            <h3 class="font-body-md-strong text-ink">GPTBot (OpenAI)</h3>
+          </div>
+          <p class="font-body-sm text-body leading-relaxed">
+            GPTBot powers ChatGPT's web browsing and model training. Use 
+            <code class="font-code text-sm text-ink">Disallow: /</code> to opt out entirely, or 
+            selectively allow specific paths. Set <code class="font-code text-sm text-ink">Crawl-delay</code> 
+            to control request frequency and protect server resources.
+          </p>
+        </div>
+
+        <div class="border border-hairline rounded-md p-md bg-canvas-soft">
+          <div class="flex items-center gap-xs mb-xs">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-xs bg-cyan-soft text-cyan-deep font-caption-mono font-bold text-[10px]">C</span>
+            <h3 class="font-body-md-strong text-ink">ClaudeBot (Anthropic)</h3>
+          </div>
+          <p class="font-body-sm text-body leading-relaxed">
+            ClaudeBot scans pages for Claude's training and retrieval-augmented generation. 
+            It respects standard robots.txt directives. Block granularly by path rather than 
+            globally if you want Claude to reference your public content while protecting 
+            private sections like <code class="font-code text-sm text-ink">/dashboard/</code>.
+          </p>
+        </div>
+
+        <div class="border border-hairline rounded-md p-md bg-canvas-soft">
+          <div class="flex items-center gap-xs mb-xs">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-xs bg-warning-soft text-warning-deep font-caption-mono font-bold text-[10px]">P</span>
+            <h3 class="font-body-md-strong text-ink">PerplexityBot</h3>
+          </div>
+          <p class="font-body-sm text-body leading-relaxed">
+            PerplexityBot drives Perplexity AI's real-time search answers. It uses 
+            <code class="font-code text-sm text-ink">Crawl-delay</code> directives and obeys 
+            <code class="font-code text-sm text-ink">Disallow</code> rules. Consider 
+            allowing your high-value documentation pages while blocking transactional paths 
+            like <code class="font-code text-sm text-ink">/cart/</code> or <code class="font-code text-sm text-ink">/checkout/</code>.
+          </p>
+        </div>
+
+        <div class="border border-hairline rounded-md p-md bg-canvas-soft">
+          <div class="flex items-center gap-xs mb-xs">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-xs bg-link-bg-soft text-link font-caption-mono font-bold text-[10px]">G</span>
+            <h3 class="font-body-md-strong text-ink">Googlebot</h3>
+          </div>
+          <p class="font-body-sm text-body leading-relaxed">
+            Googlebot remains the dominant crawler for traditional SEO. Unlike AI bots, 
+            Googlebot's access heavily impacts your search ranking. Use separate rule blocks 
+            per user-agent so Googlebot can fully index your public content while AI-specific 
+            crawlers receive more restricted access where needed.
+          </p>
+        </div>
+      </div>
+
+      <!-- Best Practices -->
+      <div class="border border-hairline rounded-md p-md bg-canvas-soft-2">
+        <h3 class="font-body-md-strong text-ink mb-sm">Robots.txt Best Practices for 2026</h3>
+        <ul class="list-disc pl-lg flex flex-col gap-xs font-body-sm text-body leading-relaxed">
+          <li><strong>Be specific with user-agent blocks.</strong> Always define AI crawler rules separately from Googlebot to avoid accidentally suppressing organic search traffic.</li>
+          <li><strong>Use <code class="font-code text-sm text-ink">Crawl-delay</code> wisely.</strong> AI crawlers can be aggressive. Set delays of 5–20 seconds per bot to protect server performance.</li>
+          <li><strong>Test every rule.</strong> A misconfigured <code class="font-code text-sm text-ink">Disallow: /</code> for GPTBot can also block Googlebot if placed before the wildcard section. Run a <strong>robots.txt checker</strong> after every edit.</li>
+          <li><strong>Monitor new AI crawlers.</strong> New user-agents emerge frequently (e.g. AppleBot, Cohere). Keep your robots.txt updated and re-test with our <strong>robot.txt validator</strong> regularly.</li>
+          <li><strong>Place your most specific rules first.</strong> Crawlers process top-to-bottom. Group rules for each user-agent together for predictable evaluation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Tools Cluster -->
+  <section class="py-xl bg-canvas-soft-2 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col sm:flex-row items-center justify-between gap-md text-caption text-mute">
+      <div class="font-caption-mono uppercase tracking-wider">Related Diagnostic Tools:</div>
+      <div class="flex flex-wrap gap-md font-body-sm">
+        <a href="/tools/seo-audit-scanner" class="text-body hover:text-link transition-colors">SEO Audit Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/citation-scanner" class="text-body hover:text-link transition-colors">AI Citation Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/semantic-auditor" class="text-body hover:text-link transition-colors">Semantic Structure Auditor</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/keyword-deficit" class="text-body hover:text-link transition-colors">LLM Keyword Deficit Checker</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

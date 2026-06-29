@@ -1,0 +1,84 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: S
+        - generic [ref=e7]: SiteGPT
+      - navigation [ref=e8]:
+        - link "Overview" [ref=e9] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e10]
+          - text: Overview
+        - link "Agent Builder" [ref=e15] [cursor=pointer]:
+          - /url: /dashboard/agent-builder
+          - img [ref=e16]
+          - text: Agent Builder
+        - link "Deployed Agents" [ref=e18] [cursor=pointer]:
+          - /url: /dashboard/agents
+          - img [ref=e19]
+          - text: Deployed Agents
+        - link "Billing" [ref=e21] [cursor=pointer]:
+          - /url: /dashboard/billing
+          - img [ref=e22]
+          - text: Billing
+        - link "Knowledge Base" [ref=e24] [cursor=pointer]:
+          - /url: /dashboard/knowledge-base
+          - img [ref=e25]
+          - text: Knowledge Base
+        - link "API Analytics" [ref=e29] [cursor=pointer]:
+          - /url: /dashboard/analytics
+          - img [ref=e30]
+          - text: API Analytics
+        - link "Leads" [ref=e31] [cursor=pointer]:
+          - /url: /dashboard/leads
+          - img [ref=e32]
+          - text: Leads
+        - link "Settings" [ref=e37] [cursor=pointer]:
+          - /url: /dashboard/settings
+          - img [ref=e38]
+          - text: Settings
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - img [ref=e44]
+          - text: Secure Compliance
+        - generic [ref=e47]: pyansh871@gmail.com
+        - generic [ref=e48]: free_tier
+      - button "Log Out" [ref=e49] [cursor=pointer]:
+        - img [ref=e50]
+        - text: Log Out
+  - main [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - heading "Knowledge Base" [level=1] [ref=e57]
+        - paragraph [ref=e58]: Manage indexed sources powering your AI agents.
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: Total Sources
+          - generic [ref=e62]: "0"
+        - generic [ref=e63]:
+          - generic [ref=e64]: Total Chunks
+          - generic [ref=e65]: "0"
+        - generic [ref=e66]:
+          - generic [ref=e67]: Your Plan
+          - generic [ref=e68]: Free Tier
+      - generic [ref=e69]:
+        - heading "Add New Source" [level=2] [ref=e70]
+        - generic [ref=e71]:
+          - text: "Free plan: index up to 100 chunks. Upgrade for unlimited chunks and priority support."
+          - link "See plans →" [ref=e72] [cursor=pointer]:
+            - /url: /dashboard/billing
+        - generic [ref=e73]:
+          - textbox "https://yoursite.com" [ref=e75]
+          - button "Index URL" [ref=e76] [cursor=pointer]
+      - table [ref=e78]:
+        - rowgroup [ref=e79]:
+          - row "Source URL Chunks Locale Last Indexed" [ref=e80]:
+            - columnheader "Source URL" [ref=e81]
+            - columnheader "Chunks" [ref=e82]
+            - columnheader "Locale" [ref=e83]
+            - columnheader "Last Indexed" [ref=e84]
+            - columnheader [ref=e85]
+        - rowgroup [ref=e86]:
+          - row "No sources indexed yet. Add a URL above to get started." [ref=e87]:
+            - cell "No sources indexed yet. Add a URL above to get started." [ref=e88]

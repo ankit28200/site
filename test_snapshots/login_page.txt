@@ -1,0 +1,13 @@
+uid=1_0 RootWebArea "SiteGPT SaaS Dashboard" url="http://localhost:3000/login"
+  uid=1_1 StaticText "S"
+  uid=1_2 heading "Sign in to SiteGPT Dashboard" level="2"
+  uid=1_3 StaticText "Manage visibility scanner embeds and agent distribution workspaces"
+  uid=1_4 button "Email"
+  uid=1_5 button "SMS OTP"
+  uid=1_6 button "WeCom"
+  uid=1_7 form
+    uid=1_8 StaticText "WORK EMAIL"
+    uid=1_9 textbox "e.g. user@yourdomain.com" required
+    uid=1_10 button "Send Magic Login Link"
+  uid=1_11 StaticText "Dual-region compliance active (China / Global)"
+  uid=1_12 alert atomic live="assertive" relevant="additions text"

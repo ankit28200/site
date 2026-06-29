@@ -1,0 +1,30 @@
+{
+  "name": "plg-saas-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B2B SaaS Multi-platform AI Agent and SEO visibility scanner monorepo",
+  "workspaces": [
+    "marketing-astro",
+    "app-next",
+    "shared"
+  ],
+  "scripts": {
+    "dev:astro": "npm run dev --workspace=marketing-astro",
+    "dev:next": "npm run dev --workspace=app-next",
+    "build:astro": "npm run build --workspace=marketing-astro",
+    "build:next": "npm run build --workspace=app-next",
+    "build": "npm run build --workspaces --if-present",
+    "db:generate": "drizzle-kit generate --config=./shared/db/drizzle.config.ts",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.10.0",
+    "@typescript-eslint/parser": "^7.10.0",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.2"
+  }
+}

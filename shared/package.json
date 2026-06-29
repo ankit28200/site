@@ -1,0 +1,28 @@
+{
+  "name": "shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:generate": "drizzle-kit generate --config=./db/drizzle.config.ts"
+  },
+  "exports": {
+    "./types": "./types/index.ts",
+    "./lib/firecrawl": "./lib/firecrawl.ts",
+    "./lib/rag": "./lib/rag.ts",
+    "./lib/distribution": "./lib/distribution.ts",
+    "./lib/userStore": "./lib/userStore.ts",
+    "./db": "./db/index.ts",
+    "./db/schema": "./db/schema.ts",
+    "./lib/embeddings": "./lib/embeddings.ts",
+    "./lib/api-usage": "./lib/api-usage.ts"
+  },
+  "dependencies": {
+    "@mendable/firecrawl-js": "^1.1.1",
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.21.4"
+  }
+}

@@ -1,0 +1,85 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScanWizard from '../../components/ScanWizard';
+
+const entry = await getEntry('tools', 'seo-audit-scanner');
+if (!entry) {
+  throw new Error('Content collection entry "seo-audit-scanner" not found');
+}
+
+const { title, description, h1, softwareApplication } = entry.data;
+---
+
+<BaseLayout 
+  title={title} 
+  description={description} 
+  softwareApplication={softwareApplication}
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-4xl bg-canvas border-b border-hairline">
+    <!-- Mesh Gradient Atmosphere -->
+    <div class="absolute top-[-20%] left-1/4 w-[600px] h-[300px] mesh-gradient-backdrop opacity-40 rounded-full" />
+    
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-xs py-xxs rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link">
+        <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse" />
+        PLG Inbound Scanner
+      </div>
+      
+      <h1 class="font-display-xl text-ink max-w-3xl">
+        {h1}.
+      </h1>
+      
+      <p class="font-body-lg text-body max-w-2xl">
+        Run instant SEO and LLM-scrapability diagnostics without an account. Unlock actionable improvements in seconds and boost your platform reach.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Wizard Section -->
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg">
+      <ScanWizard client:load />
+    </div>
+  </section>
+
+  <!-- SEO Copy & Keyword Optimization -->
+  <section class="py-4xl bg-canvas">
+    <div class="max-w-[1400px] mx-auto px-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Why measure your AI Visibility?</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Traditional SEO crawler optimization is changing. With the emergence of search engines like Perplexity, Bing AI, Doubao, and DeepSeek, brand authority is no longer solely determined by backlinks. Today, search engines compile answers dynamically using LLM scraper agents. 
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Our <strong>AI visibility checker</strong> and <strong>GEO scan tool</strong> run deep structural audits of your semantic HTML headers and schema metadata to ensure that search engines correctly parse and cite your brand on answer indexes.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Enterprise AI Search Auditing</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Large corporate frameworks require structured data consistency. A detailed <strong>enterprise AI search audit</strong> helps isolate citation gaps, ensuring your product listings and service specifications render in the primary contextual citations.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Using official Firecrawl scraper SDK pipelines, we extract clean body markup, strip advertising scripts, and isolate indexing bugs automatically.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Tool Linking Cluster -->
+  <section class="py-xl bg-canvas-soft-2 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col sm:flex-row items-center justify-between gap-md text-caption text-mute">
+      <div class="font-caption-mono uppercase tracking-wider">Related Diagnostic Tools:</div>
+      <div class="flex flex-wrap gap-md font-body-sm">
+        <a href="/tools/citation-scanner" class="text-body hover:text-link transition-colors">AI Citation Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/keyword-deficit" class="text-body hover:text-link transition-colors">LLM Keyword Deficit Checker</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/semantic-auditor" class="text-body hover:text-link transition-colors">Semantic Structure Auditor</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

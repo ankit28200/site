@@ -1,0 +1,12 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: S
+    - heading "Create your SiteGPT account" [level=2] [ref=e6]
+    - paragraph [ref=e7]: Start with a free plan — no credit card required.
+  - paragraph [ref=e8]:
+    - text: Already have an account?
+    - link "Sign in" [ref=e9] [cursor=pointer]:
+      - /url: /login
+  - generic [ref=e10]:
+    - img [ref=e11]
+    - text: Free plan includes 100 knowledge chunks. No credit card required.

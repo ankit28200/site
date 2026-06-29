@@ -1,0 +1,335 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="SiteGPT | White-Label Agency Partner Program" 
+  description="Resell ChatGPT Search and Perplexity visibility reports and GEO audit scans under your own brand identity and custom domain mapping."
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-5xl bg-canvas border-b border-hairline">
+    <div class="absolute inset-x-0 top-0 h-[450px] mesh-gradient-backdrop opacity-25 pointer-events-none" />
+    
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-sm py-[4px] rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link text-xs">
+        Global Reseller Network
+      </div>
+
+      <h1 class="font-display-xl text-ink max-w-4xl tracking-tight leading-none">
+        Your brand, powered by our AI GEO engine.
+      </h1>
+
+      <p class="font-body-lg text-body max-w-2xl">
+        Deliver premium white-label AI SEO audits and visibility reports for global clients under your own agency domain. Boost retainer margins instantly.
+      </p>
+
+      <a 
+        href="#apply" 
+        class="h-12 px-xl bg-primary text-on-primary font-body-sm-strong rounded-pill flex items-center justify-center hover:opacity-90 transition-opacity mt-md shadow-normal"
+      >
+        Apply for Partner Program
+      </a>
+    </div>
+  </section>
+
+  <!-- Value Propositions Grid -->
+  <section class="py-4xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col gap-xl">
+      <div class="flex flex-col gap-xxs items-center text-center">
+        <span class="font-caption-mono text-link uppercase tracking-wider text-xs">Program Features</span>
+        <h2 class="font-display-lg text-ink">Maximize your recurring revenue.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+        {/* Card 1 */}
+        <div class="bg-canvas border border-hairline p-lg rounded-md shadow-subtle flex flex-col gap-xs">
+          <div class="w-8 h-8 rounded-sm bg-link-bg-soft flex items-center justify-center text-link font-code text-sm">✓</div>
+          <h3 class="font-display-sm text-ink">Custom Domain Mapping</h3>
+          <p class="font-body-sm text-body leading-relaxed">
+            Configure CNAME records to map `scanner.yourdomain.com` directly. Deliver GEO scans completely white-labeled.
+          </p>
+        </div>
+
+        {/* Card 2 */}
+        <div class="bg-canvas border border-hairline p-lg rounded-md shadow-subtle flex flex-col gap-xs">
+          <div class="w-8 h-8 rounded-sm bg-link-bg-soft flex items-center justify-center text-link font-code text-sm">✓</div>
+          <h3 class="font-display-sm text-ink">Branded PDF Reports</h3>
+          <p class="font-body-sm text-body leading-relaxed">
+            Export diagnostic checklists with your logos, custom palettes, and customized advice sheets for ChatGPT and Perplexity.
+          </p>
+        </div>
+
+        {/* Card 3 */}
+        <div class="bg-canvas border border-hairline p-lg rounded-md shadow-subtle flex flex-col gap-xs">
+          <div class="w-8 h-8 rounded-sm bg-link-bg-soft flex items-center justify-center text-link font-code text-sm">✓</div>
+          <h3 class="font-display-sm text-ink">Wholesale scan rates</h3>
+          <p class="font-body-sm text-body leading-relaxed">
+            Acquire developer scan credits at volume-discounted rates. Run bulk crawl pipelines without transaction caps.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Margin Calculator Section -->
+  <section class="py-4xl bg-canvas border-b border-hairline">
+    <div class="max-w-[1000px] mx-auto px-lg flex flex-col gap-xl">
+      <div class="flex flex-col gap-xxs items-center text-center">
+        <span class="font-caption-mono text-link uppercase tracking-wider text-xs">Margin Projection</span>
+        <h2 class="font-display-lg text-ink">Interactive Profit Calculator.</h2>
+        <p class="font-body-sm text-body max-w-xl">
+          Estimate monthly agency gross and net revenue margins by defining active client volume and audit pricing.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-xl bg-canvas-soft border border-hairline p-xl rounded-lg shadow-medium">
+        {/* Sliders Input */}
+        <div class="flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex justify-between font-body-sm-strong text-ink">
+              <span>Active Monthly Clients</span>
+              <span id="calc-clients-val" class="font-code text-link">25</span>
+            </div>
+            <input 
+              type="range" 
+              id="calc-clients" 
+              min="5" 
+              max="100" 
+              step="5" 
+              value="25" 
+              class="w-full cursor-pointer accent-primary" 
+            />
+            <div class="flex justify-between text-caption text-mute">
+              <span>5 clients</span>
+              <span>100 clients</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex justify-between font-body-sm-strong text-ink">
+              <span>Resale Target Price (Per Client)</span>
+              <span id="calc-price-val" class="font-code text-link">$150</span>
+            </div>
+            <input 
+              type="range" 
+              id="calc-price" 
+              min="50" 
+              max="500" 
+              step="25" 
+              value="150" 
+              class="w-full cursor-pointer accent-primary" 
+            />
+            <div class="flex justify-between text-caption text-mute">
+              <span>$50/mo</span>
+              <span>$500/mo</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Results Block */}
+        <div class="border-t md:border-t-0 md:border-l border-hairline pt-lg md:pt-0 md:pl-xl flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <div class="flex justify-between items-center text-caption text-mute">
+              <span>Agency Wholesale Cost</span>
+              <span id="calc-cost" class="font-code text-ink font-semibold">$500</span>
+            </div>
+            <div class="flex justify-between items-center text-caption text-mute">
+              <span>Gross Agency Revenue</span>
+              <span id="calc-rev" class="font-code text-ink font-semibold">$3,750</span>
+            </div>
+          </div>
+          
+          <div class="bg-canvas border border-hairline p-md rounded-md flex items-center justify-between shadow-subtle mt-xs">
+            <div class="flex flex-col">
+              <span class="font-body-sm-strong text-ink">Net Monthly Profit</span>
+              <span class="font-caption text-mute">Monthly Net USD Margin</span>
+            </div>
+            <span id="calc-profit" class="font-code text-xl font-bold text-link">$3,250</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive script inline (0kb extra bundle payload) -->
+  <script is:inline>
+    const clientsInput = document.getElementById('calc-clients');
+    const priceInput = document.getElementById('calc-price');
+    const costOutput = document.getElementById('calc-cost');
+    const revOutput = document.getElementById('calc-rev');
+    const profitOutput = document.getElementById('calc-profit');
+    const clientsVal = document.getElementById('calc-clients-val');
+    const priceVal = document.getElementById('calc-price-val');
+
+    function updateCalculator() {
+      if (!clientsInput || !priceInput) return;
+      const clients = parseInt(clientsInput.value, 10);
+      const price = parseInt(priceInput.value, 10);
+      
+      const cost = clients * 20; // wholesale price is $20
+      const rev = clients * price;
+      const profit = rev - cost;
+
+      if (clientsVal) clientsVal.textContent = clients;
+      if (priceVal) priceVal.textContent = `$${price}`;
+      if (costOutput) costOutput.textContent = `$${cost.toLocaleString()}`;
+      if (revOutput) revOutput.textContent = `$${rev.toLocaleString()}`;
+      if (profitOutput) profitOutput.textContent = `$${profit.toLocaleString()}`;
+    }
+
+    if (clientsInput && priceInput) {
+      clientsInput.addEventListener('input', updateCalculator);
+      priceInput.addEventListener('input', updateCalculator);
+      updateCalculator();
+    }
+  </script>
+
+  <!-- Pricing Tiers -->
+  <section class="py-4xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-lg flex flex-col gap-xl">
+      <div class="flex flex-col gap-xxs items-center text-center">
+        <span class="font-caption-mono text-link uppercase tracking-wider text-xs">Reseller Tiers</span>
+        <h2 class="font-display-lg text-ink">Lemon Squeezy Partner Pricing.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg max-w-4xl mx-auto w-full">
+        {/* Tier 1 */}
+        <div class="bg-canvas border border-hairline p-xl rounded-lg shadow-subtle flex flex-col justify-between gap-md relative">
+          <div class="flex flex-col gap-xs">
+            <span class="font-caption-mono text-mute uppercase text-xs">Growth Partner</span>
+            <div class="flex items-baseline gap-xxs">
+              <span class="font-display-lg text-ink font-semibold">$299</span>
+              <span class="font-body-sm text-body">/ month</span>
+            </div>
+            <p class="font-body-sm text-body leading-relaxed border-t border-hairline pt-sm">
+              Great for boutique agencies serving up to 30 active clients.
+            </p>
+          </div>
+          <ul class="font-body-sm text-body flex flex-col gap-xxs">
+            <li>✓ Custom branding logo configurations</li>
+            <li>✓ $20 wholesale client scan rate</li>
+            <li>✓ Tailored PDF checklists & guides</li>
+          </ul>
+          <a href="#apply" class="h-10 bg-canvas text-ink border border-hairline font-body-sm-strong rounded-pill flex items-center justify-center hover:bg-canvas-soft-2 transition-colors">
+            Subscribe Now
+          </a>
+        </div>
+
+        {/* Tier 2 */}
+        <div class="bg-primary text-on-primary p-xl rounded-lg shadow-large flex flex-col justify-between gap-md relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 mesh-gradient-backdrop opacity-20 rounded-full" />
+          
+          <div class="flex flex-col gap-xs relative z-10">
+            <span class="font-caption-mono text-cyan uppercase text-xs">Scale Agency</span>
+            <div class="flex items-baseline gap-xxs">
+              <span class="font-display-lg text-on-primary font-semibold">$799</span>
+              <span class="font-body-sm text-mute">/ month</span>
+            </div>
+            <p class="font-body-sm text-mute leading-relaxed border-t border-white/10 pt-sm">
+              Designed for scaling agencies serving unlimited clients.
+            </p>
+          </div>
+          <ul class="font-body-sm text-mute flex flex-col gap-xxs relative z-10">
+            <li class="text-on-primary">✓ Complete custom CNAME domain mapping</li>
+            <li class="text-on-primary">✓ $15 wholesale client scan rate</li>
+            <li class="text-on-primary">✓ Multi-tenant dashboard configurations</li>
+          </ul>
+          <a href="#apply" class="h-10 bg-canvas text-ink font-body-sm-strong rounded-pill flex items-center justify-center hover:bg-canvas-soft-2 transition-colors relative z-10">
+            Subscribe Enterprise
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gated Application Form -->
+  <section id="apply" class="py-5xl bg-canvas">
+    <div class="max-w-[600px] mx-auto px-lg flex flex-col gap-xl">
+      <div class="flex flex-col gap-xxs text-center items-center">
+        <span class="font-caption-mono text-link uppercase tracking-wider text-xs">Apply Now</span>
+        <h2 class="font-display-lg text-ink">Join our Agency Network.</h2>
+        <p class="font-body-sm text-body leading-relaxed">
+          Submit your business details below. Our developer success team will reach out within 24 hours to configure CNAME white-label redirects.
+        </p>
+      </div>
+
+      <form class="flex flex-col gap-md" onsubmit="handlePartnerApply(event)">
+        <div class="flex flex-col gap-xxs">
+          <label class="font-caption-mono text-body text-[10px] uppercase">Work Email</label>
+          <input 
+            id="partner-email"
+            type="email" 
+            required 
+            placeholder="business@youragency.com" 
+            class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink font-body-sm focus:outline-none focus:border-hairline-strong transition-colors"
+          />
+        </div>
+
+        <div class="flex flex-col gap-xxs">
+          <label class="font-caption-mono text-body text-[10px] uppercase">Agency Name</label>
+          <input 
+            id="partner-name"
+            type="text" 
+            required 
+            placeholder="e.g. Acme Agency LLC" 
+            class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink font-body-sm focus:outline-none focus:border-hairline-strong transition-colors"
+          />
+        </div>
+
+        <div class="flex flex-col gap-xxs">
+          <label class="font-caption-mono text-body text-[10px] uppercase">Client Threshold Volume</label>
+          <select 
+            id="partner-clients"
+            class="w-full h-10 px-sm border border-hairline rounded-sm bg-canvas text-ink font-body-sm focus:outline-none focus:border-hairline-strong transition-colors cursor-pointer"
+          >
+            <option>1 - 10 clients</option>
+            <option>11 - 30 clients</option>
+            <option>31 - 100 clients</option>
+            <option>100+ clients</option>
+          </select>
+        </div>
+
+        <button 
+          id="partner-submit"
+          type="submit" 
+          class="h-12 w-full bg-primary text-on-primary font-body-sm-strong rounded-pill flex items-center justify-center hover:opacity-90 transition-opacity mt-xs"
+        >
+          Submit Partner Application
+        </button>
+      </form>
+
+      <script is:inline>
+      async function handlePartnerApply(e) {
+        e.preventDefault();
+        const btn = document.getElementById('partner-submit');
+        const email = document.getElementById('partner-email').value;
+        const name = document.getElementById('partner-name').value;
+        const clients = document.getElementById('partner-clients').value;
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+        try {
+          const res = await fetch('/api/submit-partner', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, name, clientVolume: clients })
+          });
+          const data = await res.json();
+          if (data.success) {
+            btn.textContent = 'Application Received!';
+            btn.classList.remove('bg-primary');
+            btn.classList.add('bg-cyan-deep');
+          } else {
+            alert(data.error || 'Submission failed. Please email us directly.');
+            btn.disabled = false;
+            btn.textContent = 'Submit Partner Application';
+          }
+        } catch {
+          alert('Network error. Please email hello@sitegpt.ai');
+          btn.disabled = false;
+          btn.textContent = 'Submit Partner Application';
+        }
+      }
+      </script>
+    </div>
+  </section>
+</BaseLayout>

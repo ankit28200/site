@@ -1,0 +1,128 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: S
+        - generic [ref=e7]: SiteGPT
+      - navigation [ref=e8]:
+        - link "Overview" [ref=e9] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e10]
+          - text: Overview
+        - link "Agent Builder" [ref=e15] [cursor=pointer]:
+          - /url: /dashboard/agent-builder
+          - img [ref=e16]
+          - text: Agent Builder
+        - link "Deployed Agents" [ref=e18] [cursor=pointer]:
+          - /url: /dashboard/agents
+          - img [ref=e19]
+          - text: Deployed Agents
+        - link "Billing" [ref=e21] [cursor=pointer]:
+          - /url: /dashboard/billing
+          - img [ref=e22]
+          - text: Billing
+        - link "Knowledge Base" [ref=e24] [cursor=pointer]:
+          - /url: /dashboard/knowledge-base
+          - img [ref=e25]
+          - text: Knowledge Base
+        - link "API Analytics" [ref=e29] [cursor=pointer]:
+          - /url: /dashboard/analytics
+          - img [ref=e30]
+          - text: API Analytics
+        - link "Leads" [ref=e31] [cursor=pointer]:
+          - /url: /dashboard/leads
+          - img [ref=e32]
+          - text: Leads
+        - link "Settings" [ref=e37] [cursor=pointer]:
+          - /url: /dashboard/settings
+          - img [ref=e38]
+          - text: Settings
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - img [ref=e44]
+          - text: Secure Compliance
+        - generic [ref=e47]: pyansh871@gmail.com
+        - generic [ref=e48]: free_tier
+      - button "Log Out" [ref=e49] [cursor=pointer]:
+        - img [ref=e50]
+        - text: Log Out
+  - main [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - heading "Settings" [level=1] [ref=e57]
+        - paragraph [ref=e58]: Configure API keys and account preferences.
+      - generic [ref=e59]:
+        - button "API Keys" [ref=e60] [cursor=pointer]
+        - button "Account" [ref=e61] [cursor=pointer]
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]: 🔒
+          - generic [ref=e65]: Server-only storage. Keys are stored as environment variables on the server and are never exposed to client-side bundles. They are redacted in all UI displays.
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]:
+              - generic [ref=e69]: OpenAI API Key
+              - code [ref=e70]: OPENAI_API_KEY
+            - generic [ref=e71]: All plans
+          - paragraph [ref=e72]: Used for text-embedding-3-small (English) and GPT Assistants API deployment.
+          - generic [ref=e73]:
+            - textbox "OpenAI API Key" [ref=e74]:
+              - /placeholder: sk-...
+            - generic [ref=e75]: Embeddings (EN) + ChatGPT deployment
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - generic [ref=e78]:
+              - generic [ref=e79]: Qwen (DashScope) API Key
+              - code [ref=e80]: QWEN_API_KEY
+            - generic [ref=e81]: All plans
+          - paragraph [ref=e82]: Used for qwen-embedding-v1 (Chinese locale routing). Obtain from Alibaba Cloud DashScope.
+          - generic [ref=e83]:
+            - textbox "Qwen (DashScope) API Key" [ref=e84]:
+              - /placeholder: sk-...
+            - generic [ref=e85]: Embeddings (ZH)
+        - generic [ref=e86]:
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - generic [ref=e89]: Perplexity API Key
+              - code [ref=e90]: PERPLEXITY_API_KEY
+            - generic [ref=e91]: Growth + Scale
+          - paragraph [ref=e92]: Used to submit site indexing requests to Perplexity Search.
+          - generic [ref=e93]:
+            - textbox "Perplexity API Key" [ref=e94]:
+              - /placeholder: pplx-...
+            - generic [ref=e95]: Perplexity distribution
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - generic [ref=e98]:
+              - generic [ref=e99]: Firecrawl API Key
+              - code [ref=e100]: FIRECRAWL_API_KEY
+            - generic [ref=e101]: All plans
+          - paragraph [ref=e102]: Used to crawl and extract clean markdown from web pages during knowledge base ingestion.
+          - generic [ref=e103]:
+            - textbox "Firecrawl API Key" [ref=e104]:
+              - /placeholder: fc-...
+            - generic [ref=e105]: URL ingestion
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - generic [ref=e108]:
+              - generic [ref=e109]: Lemon Squeezy API Key
+              - code [ref=e110]: LEMONSQUEEZY_API_KEY
+            - generic [ref=e111]: All plans
+          - paragraph [ref=e112]: Server-side key used to generate signed checkout URLs and query subscription status.
+          - generic [ref=e113]:
+            - textbox "Lemon Squeezy API Key" [ref=e114]:
+              - /placeholder: eyJ...
+            - generic [ref=e115]: Billing & subscriptions
+        - generic [ref=e116]:
+          - generic [ref=e117]:
+            - generic [ref=e118]:
+              - generic [ref=e119]: Lemon Squeezy Webhook Secret
+              - code [ref=e120]: LEMONSQUEEZY_WEBHOOK_SECRET
+            - generic [ref=e121]: All plans
+          - paragraph [ref=e122]: Signing secret to validate all incoming webhook payloads from Lemon Squeezy.
+          - generic [ref=e123]:
+            - textbox "Lemon Squeezy Webhook Secret" [ref=e124]:
+              - /placeholder: whsec_...
+            - generic [ref=e125]: Billing webhooks
+        - button "Save API Keys" [ref=e126] [cursor=pointer]

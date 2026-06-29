@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 – Page Not Found - SiteGPT" description="The page you are looking for does not exist or has been moved.">
+  <section class="min-h-[60vh] flex items-center justify-center py-5xl">
+    <div class="max-w-md mx-auto px-lg text-center flex flex-col gap-md items-center">
+      <div class="w-16 h-16 rounded-full bg-canvas-soft border border-hairline flex items-center justify-center">
+        <span class="font-code text-2xl text-body font-bold">404</span>
+      </div>
+      <h1 class="font-display-lg text-ink">Page not found</h1>
+      <p class="font-body-md text-body">The page you're looking for doesn't exist or has been moved. Try the scanner or check our legal pages.</p>
+      <div class="flex flex-wrap gap-sm justify-center mt-sm">
+        <a href="/" class="h-10 px-md bg-primary text-on-primary font-body-sm-strong rounded-pill flex items-center justify-center hover:opacity-90 transition-opacity">
+          Go home
+        </a>
+        <a href="/tools/seo-audit-scanner" class="h-10 px-md bg-canvas text-ink border border-hairline font-body-sm-strong rounded-pill flex items-center justify-center hover:bg-canvas-soft-2 transition-colors">
+          Check AI Visibility
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

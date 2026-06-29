@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Free XML Sitemap Generator - Create Sitemap.xml for Better AI Indexing - SiteGPT" 
+  description="Generate a clean XML sitemap for your website. Free SEO tool to create sitemap.xml files optimized for AI search crawlers like GPTBot and ClaudeBot."
+  softwareApplication="XML Sitemap Generator"
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-4xl bg-canvas border-b border-hairline">
+    <div class="absolute top-[-20%] left-1/4 w-[600px] h-[300px] mesh-gradient-backdrop opacity-40 rounded-full" />
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-xs py-xxs rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link">
+        <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse" />
+        Free XML Sitemap Generator
+      </div>
+      <h1 class="font-display-xl text-ink max-w-3xl">
+        Free XML Sitemap Generator — Create Sitemap.xml for Better AI Indexing.
+      </h1>
+      <p class="font-body-lg text-body max-w-2xl">
+        Generate a clean, standards-compliant XML sitemap for your website in seconds. Optimized for traditional search engines and AI crawlers alike.
+      </p>
+    </div>
+  </section>
+
+  <!-- Generator Tool Section -->
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg">
+      <div class="max-w-2xl mx-auto bg-canvas border border-hairline rounded-lg shadow-medium p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-sm">
+          <label for="site-url" class="font-body-sm-strong text-ink">Website URL</label>
+          <input id="site-url" type="url" value="https://example.com" class="w-full h-10 px-sm border border-hairline rounded-xs bg-canvas text-ink font-body-sm outline-none focus:border-link transition-colors" readonly />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div class="flex flex-col gap-sm">
+            <label for="frequency" class="font-body-sm-strong text-ink">Change Frequency</label>
+            <select id="frequency" class="w-full h-10 px-sm border border-hairline rounded-xs bg-canvas text-ink font-body-sm outline-none focus:border-link transition-colors">
+              <option>daily</option>
+              <option>weekly</option>
+              <option>monthly</option>
+              <option>yearly</option>
+              <option>always</option>
+              <option>never</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <label for="priority" class="font-body-sm-strong text-ink">Priority</label>
+            <select id="priority" class="w-full h-10 px-sm border border-hairline rounded-xs bg-canvas text-ink font-body-sm outline-none focus:border-link transition-colors">
+              <option>1.0</option>
+              <option>0.9</option>
+              <option selected>0.8</option>
+              <option>0.7</option>
+              <option>0.6</option>
+              <option>0.5</option>
+              <option>0.4</option>
+              <option>0.3</option>
+              <option>0.2</option>
+              <option>0.1</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <label for="pages" class="font-body-sm-strong text-ink">Number of Pages</label>
+            <input id="pages" type="number" value="10" min="1" max="50000" class="w-full h-10 px-sm border border-hairline rounded-xs bg-canvas text-ink font-body-sm outline-none focus:border-link transition-colors" readonly />
+          </div>
+        </div>
+        <div class="flex gap-sm">
+          <button class="h-10 px-md bg-primary text-on-primary font-body-sm-strong rounded-xs hover:opacity-90 transition-opacity cursor-not-allowed opacity-60" disabled>Generate Sitemap</button>
+          <button class="h-10 px-md bg-canvas text-ink border border-hairline font-body-sm-strong rounded-xs hover:bg-canvas-soft-2 transition-colors cursor-not-allowed opacity-60" disabled>Download .xml</button>
+        </div>
+
+        <!-- Generated XML Output -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body-sm-strong text-ink">Generated sitemap.xml</span>
+            <span class="font-caption-mono text-mute">~ 582 bytes</span>
+          </div>
+          <div class="bg-[#0d1117] rounded-sm overflow-x-auto">
+            <pre class="p-md text-[13px] leading-[20px] font-code text-[#e6edf3] whitespace-pre-wrap break-all"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/&lt;/loc&gt;
+    &lt;lastmod&gt;2026-06-29&lt;/lastmod&gt;
+    &lt;changefreq&gt;daily&lt;/changefreq&gt;
+    &lt;priority&gt;1.0&lt;/priority&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/about&lt;/loc&gt;
+    &lt;lastmod&gt;2026-06-28&lt;/lastmod&gt;
+    &lt;changefreq&gt;weekly&lt;/changefreq&gt;
+    &lt;priority&gt;0.8&lt;/priority&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/blog&lt;/loc&gt;
+    &lt;lastmod&gt;2026-06-27&lt;/lastmod&gt;
+    &lt;changefreq&gt;daily&lt;/changefreq&gt;
+    &lt;priority&gt;0.9&lt;/priority&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/products&lt;/loc&gt;
+    &lt;lastmod&gt;2026-06-25&lt;/lastmod&gt;
+    &lt;changefreq&gt;weekly&lt;/changefreq&gt;
+    &lt;priority&gt;0.8&lt;/priority&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/contact&lt;/loc&gt;
+    &lt;lastmod&gt;2026-06-20&lt;/lastmod&gt;
+    &lt;changefreq&gt;monthly&lt;/changefreq&gt;
+    &lt;priority&gt;0.5&lt;/priority&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Sitemaps Matter for AI Search -->
+  <section class="py-4xl bg-canvas">
+    <div class="max-w-[1400px] mx-auto px-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Why XML Sitemaps Matter for AI Crawlers</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          AI search crawlers like <strong>GPTBot</strong> (OpenAI), <strong>ClaudeBot</strong> (Anthropic), <strong>Google-Extended</strong>, and <strong>PerplexityBot</strong> rely on XML sitemaps to discover and prioritize content across the web. Unlike traditional crawlers that follow every link, AI crawlers often use your sitemap.xml as their primary content discovery mechanism.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          A well-structured sitemap ensures that your most important pages are indexed quickly and accurately, directly influencing how large language models surface your brand in generative search results.
+        </p>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Optimizing Sitemaps for Generative Search</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Generative search engines use your sitemap to build knowledge graphs of your site. Best practices include keeping your sitemap under 50 MB (or 50,000 URLs per file), using <code class="font-code text-[13px] bg-canvas-soft-2 px-xxs rounded-xs">lastmod</code> dates accurately, and grouping similar content under appropriate <code class="font-code text-[13px] bg-canvas-soft-2 px-xxs rounded-xs">changefreq</code> values.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Submit your sitemap via <code class="font-code text-[13px] bg-canvas-soft-2 px-xxs rounded-xs">robots.txt</code> and monitor it through Google Search Console and Bing Webmaster Tools. For AI-specific crawlers, consider adding dedicated <code class="font-code text-[13px] bg-canvas-soft-2 px-xxs rounded-xs">llms.txt</code> companion files that describe your content in natural language.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col items-center gap-lg">
+      <h3 class="font-display-md text-ink text-center">Tips for AI-Ready Sitemaps</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg w-full">
+        <div class="bg-canvas border border-hairline rounded-lg p-md flex flex-col gap-sm">
+          <div class="w-8 h-8 rounded-xs bg-cyan-soft flex items-center justify-center text-cyan-deep font-display-sm">1</div>
+          <h4 class="font-body-md-strong text-ink">Prioritize Key Pages</h4>
+          <p class="font-body-sm text-body leading-relaxed">Set <strong>priority</strong> above 0.8 only for pages that represent your core value proposition. AI crawlers use priority signals to allocate crawl budget.</p>
+        </div>
+        <div class="bg-canvas border border-hairline rounded-lg p-md flex flex-col gap-sm">
+          <div class="w-8 h-8 rounded-xs bg-violet-soft flex items-center justify-center text-violet-deep font-display-sm">2</div>
+          <h4 class="font-body-md-strong text-ink">Accurate lastmod Dates</h4>
+          <p class="font-body-sm text-body leading-relaxed">Always keep <strong>lastmod</strong> values current. Stale dates signal to crawlers that content hasn't been refreshed, reducing re-crawl frequency.</p>
+        </div>
+        <div class="bg-canvas border border-hairline rounded-lg p-md flex flex-col gap-sm">
+          <div class="w-8 h-8 rounded-xs bg-link-bg-soft flex items-center justify-center text-link font-display-sm">3</div>
+          <h4 class="font-body-md-strong text-ink">Use Multiple Sitemaps</h4>
+          <p class="font-body-sm text-body leading-relaxed">For large sites, create separate sitemaps for different content types (blog, products, docs) and reference them via a sitemap index file.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Diagnostic Tools -->
+  <section class="py-xl bg-canvas-soft-2 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col sm:flex-row items-center justify-between gap-md text-caption text-mute">
+      <div class="font-caption-mono uppercase tracking-wider">Related Diagnostic Tools:</div>
+      <div class="flex flex-wrap gap-md font-body-sm">
+        <a href="/tools/seo-audit-scanner" class="text-body hover:text-link transition-colors">SEO Audit Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/citation-scanner" class="text-body hover:text-link transition-colors">AI Citation Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/keyword-deficit" class="text-body hover:text-link transition-colors">LLM Keyword Deficit Checker</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/semantic-auditor" class="text-body hover:text-link transition-colors">Semantic Structure Auditor</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1782635341613,
+      "tag": "0000_parched_magma",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1782636181005,
+      "tag": "0001_cold_frank_castle",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1782639772787,
+      "tag": "0002_clammy_machine_man",
+      "breakpoints": true
+    }
+  ]
+}

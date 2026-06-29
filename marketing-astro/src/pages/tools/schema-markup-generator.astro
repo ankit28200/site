@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schemaType = Astro.url.searchParams.get('type') || 'SoftwareApplication';
+
+const schemas = {
+  SoftwareApplication: {
+    label: 'Software Application',
+    json: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SiteGPT AI Platform",
+      "operatingSystem": "Web",
+      "applicationCategory": "BusinessApplication",
+      "description": "AI-powered SEO audit and citation tracking platform for modern search engines.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "SiteGPT Inc."
+      }
+    }, null, 2)
+  },
+  FAQ: {
+    label: 'FAQ / Question & Answer',
+    json: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is schema markup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Schema markup is structured data added to a website to help search engines understand your content and display rich results in SERPs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is JSON-LD recommended for SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JSON-LD is Google's preferred structured data format. It is easy to implement, maintain, and does not clutter the visible HTML of your page."
+          }
+        }
+      ]
+    }, null, 2)
+  },
+  Organization: {
+    label: 'Organization',
+    json: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "SiteGPT Inc.",
+      "url": "https://plg-saas.com",
+      "logo": "https://plg-saas.com/logo.png",
+      "description": "AI-powered SEO platform for modern search engine optimization.",
+      "sameAs": [
+        "https://twitter.com/sitegpt",
+        "https://linkedin.com/company/sitegpt"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-800-000-0000",
+        "contactType": "sales",
+        "availableLanguage": ["English"]
+      }
+    }, null, 2)
+  },
+  Product: {
+    label: 'Product',
+    json: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "SiteGPT AI Scanner",
+      "description": "Enterprise AI search audit and citation tracking platform.",
+      "brand": {
+        "@type": "Brand",
+        "name": "SiteGPT"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://plg-saas.com/pricing",
+        "priceCurrency": "USD",
+        "price": "29.00",
+        "priceValidUntil": "2026-12-31",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "142"
+      }
+    }, null, 2)
+  },
+  Article: {
+    label: 'Article',
+    json: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Optimize Your Website for AI Search Engines",
+      "description": "A comprehensive guide to GEO (Generative Engine Optimization) for modern search.",
+      "author": {
+        "@type": "Organization",
+        "name": "SiteGPT"
+      },
+      "datePublished": "2026-01-15",
+      "dateModified": "2026-06-01",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SiteGPT Inc."
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://plg-saas.com/blog/ai-search-optimization"
+      }
+    }, null, 2)
+  },
+  LocalBusiness: {
+    label: 'Local Business',
+    json: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "SiteGPT HQ",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Tech Street",
+        "addressLocality": "San Francisco",
+        "addressRegion": "CA",
+        "postalCode": "94105",
+        "addressCountry": "US"
+      },
+      "telephone": "+1-800-000-0000",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "image": "https://plg-saas.com/hq-image.jpg",
+      "priceRange": "$$"
+    }, null, 2)
+  }
+};
+
+const currentSchema = schemas[schemaType] || schemas.SoftwareApplication;
+const schemaKeys = Object.keys(schemas);
+---
+
+<BaseLayout
+  title="Schema Markup Generator - Free JSON-LD Structured Data Tool - SiteGPT"
+  description="Generate free JSON-LD schema markup for SoftwareApplication, FAQ, Organization, Product, Article, and LocalBusiness. Improve your SEO and AI search visibility with validated structured data."
+  softwareApplication={{
+    name: "Schema Markup Generator",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    price: "0.00",
+    priceCurrency: "USD"
+  }}
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-4xl bg-canvas border-b border-hairline">
+    <div class="absolute top-[-20%] left-1/4 w-[600px] h-[300px] mesh-gradient-backdrop opacity-40 rounded-full" />
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-xs py-xxs rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link">
+        <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse" />
+        Free Structured Data Generator
+      </div>
+      <h1 class="font-display-xl text-ink max-w-3xl">
+        Schema Markup Generator &mdash; Free JSON-LD Structured Data Tool.
+      </h1>
+      <p class="font-body-lg text-body max-w-2xl">
+        Generate validated JSON-LD schema markup for your website in seconds. Choose a schema type, copy the code, and paste it into your HTML head for better SEO and AI search visibility.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Generator Section -->
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg">
+      <div class="max-w-3xl mx-auto">
+        <!-- Generator Form -->
+        <form method="GET" action="/tools/schema-markup-generator" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-sm mb-xl">
+          <div class="flex-1 flex flex-col gap-xxs">
+            <label for="schema-type" class="font-caption-mono text-mute uppercase tracking-wider">Select Schema Type</label>
+            <select id="schema-type" name="type" class="h-10 px-sm rounded-xs border border-hairline bg-canvas text-ink font-body-md focus:outline-none focus:ring-2 focus:ring-link/30 focus:border-link transition-colors appearance-none cursor-pointer">
+              {schemaKeys.map((key) => (
+                <option value={key} selected={key === schemaType}>{schemas[key].label}</option>
+              ))}
+            </select>
+          </div>
+          <button type="submit" class="h-10 px-lg bg-primary text-on-primary font-body-sm-strong rounded-xs hover:opacity-90 transition-opacity flex items-center justify-center gap-xs whitespace-nowrap">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 8H12M12 8L9 5M12 8L9 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Generate Markup
+          </button>
+        </form>
+
+        <!-- Generated JSON-LD Output -->
+        <div class="bg-canvas border border-hairline rounded-sm overflow-hidden">
+          <div class="flex items-center justify-between px-md py-sm border-b border-hairline bg-canvas-soft">
+            <div class="flex items-center gap-xs">
+              <span class="w-2 h-2 rounded-full bg-error" />
+              <span class="w-2 h-2 rounded-full bg-warning" />
+              <span class="w-2 h-2 rounded-full bg-success" />
+              <span class="font-caption-mono text-mute ml-xs">{currentSchema.label} &middot; JSON-LD</span>
+            </div>
+            <span class="font-caption-mono text-success text-xxs uppercase tracking-wider">Valid Schema.org</span>
+          </div>
+          <pre class="p-md overflow-x-auto text-sm leading-relaxed m-0"><code class="font-code text-body">{currentSchema.json}</code></pre>
+        </div>
+
+        <p class="font-body-sm text-mute mt-sm text-center">
+          Copy the generated JSON-LD and place it inside a <code class="font-code text-ink bg-canvas-soft-2 px-xxs rounded-xs">&lt;script type="application/ld+json"&gt;</code> tag in your page's <code class="font-code text-ink bg-canvas-soft-2 px-xxs rounded-xs">&lt;head&gt;</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Educational Content -->
+  <section class="py-4xl bg-canvas">
+    <div class="max-w-[1400px] mx-auto px-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Why Schema Markup Matters for GEO &amp; AI Search</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Search engines and AI assistants rely on structured data to understand, classify, and cite your content. JSON-LD schema markup is the most effective way to provide explicit context about your business, products, articles, and software to platforms like Google SGE, Perplexity, ChatGPT Search, and Bing AI.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Websites with properly implemented schema markup are <strong>2-3x more likely</strong> to appear in rich results, knowledge panels, and AI-generated answers. As generative search grows, structured data becomes the primary signal for citation attribution.
+        </p>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">How to Use This Generator</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Select a schema type from the dropdown above and click "Generate Markup". We produce standard Schema.org-compliant JSON-LD that you can copy directly into your website. No account, email, or sign-up required.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Each template includes realistic example data. Replace the placeholder values with your own information before deploying. Validate your final markup using Google's Rich Results Test or Schema.org validator.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Tool Linking Cluster -->
+  <section class="py-xl bg-canvas-soft-2 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col sm:flex-row items-center justify-between gap-md text-caption text-mute">
+      <div class="font-caption-mono uppercase tracking-wider">Related Diagnostic Tools:</div>
+      <div class="flex flex-wrap gap-md font-body-sm">
+        <a href="/tools/seo-audit-scanner" class="text-body hover:text-link transition-colors">SEO Audit Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/citation-scanner" class="text-body hover:text-link transition-colors">AI Citation Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/keyword-deficit" class="text-body hover:text-link transition-colors">LLM Keyword Deficit Checker</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/semantic-auditor" class="text-body hover:text-link transition-colors">Semantic Structure Auditor</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

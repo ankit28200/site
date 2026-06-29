@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Free Keyword Density Analyzer - SiteGPT" 
+  description="Free keyword density analyzer tool. Analyze keyword frequency, density percentages, and optimize your content for AI search engines like Perplexity, ChatGPT Search, and Gemini."
+  softwareApplication="Keyword Density Analyzer"
+>
+  <section class="relative overflow-hidden py-4xl bg-canvas border-b border-hairline">
+    <div class="absolute top-[-20%] left-1/4 w-[600px] h-[300px] mesh-gradient-backdrop opacity-40 rounded-full" />
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-xs py-xxs rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link">
+        <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse" />
+        Free SEO Tool
+      </div>
+      <h1 class="font-display-xl text-ink max-w-4xl">
+        Free Keyword Density Analyzer &mdash; Optimize Content for AI Search
+      </h1>
+      <p class="font-body-lg text-body max-w-2xl">
+        Paste your content below to analyze keyword frequency, density percentages, and discover optimization opportunities for AI-driven search indexes.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[900px] mx-auto px-lg">
+      <div class="bg-canvas border border-hairline rounded-lg shadow-subtle overflow-hidden">
+        <div class="px-lg py-md border-b border-hairline bg-canvas-soft-2">
+          <label for="content-input" class="font-body-sm-strong text-ink">Paste Your Content</label>
+        </div>
+        <div class="p-lg">
+          <textarea id="content-input" rows="8" class="w-full border border-hairline rounded-xs px-sm py-xs font-code text-body text-sm resize-y focus:outline-none focus:border-link transition-colors" placeholder="Paste your article, blog post, or webpage content here...">Enterprise AI platforms are transforming how businesses approach search engine optimization. AI search engines like Perplexity and ChatGPT Search rely on structured semantic content to generate accurate citations. Content optimization for AI scrapers requires careful keyword placement, semantic HTML structure, and consistent terminology usage. Modern SEO strategies must account for generative engine optimization (GEO) to maintain brand visibility across LLM-based search platforms.</textarea>
+        </div>
+        <div class="px-lg pb-lg">
+          <button class="h-9 px-md bg-primary text-on-primary font-body-sm-strong rounded-xs hover:opacity-90 transition-opacity cursor-pointer">
+            Analyze Keyword Density
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-3xl bg-canvas border-b border-hairline">
+    <div class="max-w-[900px] mx-auto px-lg flex flex-col gap-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display-lg text-ink">Keyword Frequency Results</h2>
+        <span class="font-caption-mono text-mute bg-canvas-soft-2 px-xs py-xxs rounded-xs border border-hairline">Sample Analysis</span>
+      </div>
+
+      <div class="bg-canvas border border-hairline rounded-lg shadow-subtle overflow-hidden">
+        <table class="w-full text-left font-body-sm">
+          <thead>
+            <tr class="bg-canvas-soft-2 border-b border-hairline">
+              <th class="px-lg py-sm font-body-sm-strong text-ink">Keyword / Phrase</th>
+              <th class="px-lg py-sm font-body-sm-strong text-ink text-right">Count</th>
+              <th class="px-lg py-sm font-body-sm-strong text-ink text-right">Density %</th>
+              <th class="px-lg py-sm font-body-sm-strong text-ink hidden sm:table-cell">Distribution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-hairline hover:bg-canvas-soft transition-colors">
+              <td class="px-lg py-sm text-ink font-body-sm">search</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">4</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">3.85%</td>
+              <td class="px-lg py-sm hidden sm:table-cell">
+                <div class="w-full bg-canvas-soft-2 rounded-full h-2 overflow-hidden">
+                  <div class="bg-primary h-full rounded-full" style="width:100%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-hairline hover:bg-canvas-soft transition-colors">
+              <td class="px-lg py-sm text-ink font-body-sm">AI</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">3</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">2.88%</td>
+              <td class="px-lg py-sm hidden sm:table-cell">
+                <div class="w-full bg-canvas-soft-2 rounded-full h-2 overflow-hidden">
+                  <div class="bg-violet h-full rounded-full" style="width:75%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-hairline hover:bg-canvas-soft transition-colors">
+              <td class="px-lg py-sm text-ink font-body-sm">optimization</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">3</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">2.88%</td>
+              <td class="px-lg py-sm hidden sm:table-cell">
+                <div class="w-full bg-canvas-soft-2 rounded-full h-2 overflow-hidden">
+                  <div class="bg-cyan-deep h-full rounded-full" style="width:75%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-hairline hover:bg-canvas-soft transition-colors">
+              <td class="px-lg py-sm text-ink font-body-sm">content</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">3</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">2.88%</td>
+              <td class="px-lg py-sm hidden sm:table-cell">
+                <div class="w-full bg-canvas-soft-2 rounded-full h-2 overflow-hidden">
+                  <div class="bg-highlight-pink h-full rounded-full" style="width:75%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-hairline hover:bg-canvas-soft transition-colors">
+              <td class="px-lg py-sm text-ink font-body-sm">engine</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">2</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">1.92%</td>
+              <td class="px-lg py-sm hidden sm:table-cell">
+                <div class="w-full bg-canvas-soft-2 rounded-full h-2 overflow-hidden">
+                  <div class="bg-warning-deep h-full rounded-full" style="width:50%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr class="border-b border-hairline hover:bg-canvas-soft transition-colors">
+              <td class="px-lg py-sm text-ink font-body-sm">SEO</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">2</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">1.92%</td>
+              <td class="px-lg py-sm hidden sm:table-cell">
+                <div class="w-full bg-canvas-soft-2 rounded-full h-2 overflow-hidden">
+                  <div class="bg-cyan h-full rounded-full" style="width:50%"></div>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-canvas-soft transition-colors">
+              <td class="px-lg py-sm text-ink font-body-sm">semantic</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">2</td>
+              <td class="px-lg py-sm text-body text-right font-caption-mono">1.92%</td>
+              <td class="px-lg py-sm hidden sm:table-cell">
+                <div class="w-full bg-canvas-soft-2 rounded-full h-2 overflow-hidden">
+                  <div class="bg-violet-deep h-full rounded-full" style="width:50%"></div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4xl bg-canvas-soft">
+    <div class="max-w-[1400px] mx-auto px-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Optimizing Content for AI Search Engines</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Keyword density analysis helps ensure your content is properly optimized for AI-driven search platforms like Perplexity, ChatGPT Search, Gemini, and Bing AI. These engines use <strong>semantic understanding</strong> rather than simple keyword matching, so balanced frequency and contextual relevance are critical.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Aim for a keyword density between <strong>1% and 3%</strong> for primary terms. Over-optimization above 5% can trigger redundancy filters in LLM scrapers, while under-utilization below 0.5% may cause the engine to miss your content's relevance signals entirely.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Keyword Strategy for Generative Engine Optimization</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Generative Engine Optimization (GEO) requires a shift from traditional keyword stuffing to <strong>topic cluster coverage</strong>. Use our <strong>SEO keyword checker</strong> to identify gaps in synonym usage, related terminology, and natural language variation that AI scrapers prioritize when compiling answer summaries.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Combine this <strong>keyword density analyzer</strong> with a <strong>semantic structure audit</strong> to ensure your HTML headers, schema markup, and content body work together for maximum AI search visibility.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-xl bg-canvas-soft-2 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col sm:flex-row items-center justify-between gap-md text-caption text-mute">
+      <div class="font-caption-mono uppercase tracking-wider">Related Diagnostic Tools:</div>
+      <div class="flex flex-wrap gap-md font-body-sm">
+        <a href="/tools/seo-audit-scanner" class="text-body hover:text-link transition-colors">SEO Audit Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/citation-scanner" class="text-body hover:text-link transition-colors">AI Citation Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/semantic-auditor" class="text-body hover:text-link transition-colors">Semantic Structure Auditor</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/keyword-deficit" class="text-body hover:text-link transition-colors">LLM Keyword Deficit Checker</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,8 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: S
+    - heading "Sign in to SiteGPT Dashboard" [level=2] [ref=e6]
+    - paragraph [ref=e7]: Manage visibility scanner embeds and agent distribution workspaces
+  - generic [ref=e8]:
+    - img [ref=e9]
+    - text: Enterprise-grade security. Powered by Clerk.

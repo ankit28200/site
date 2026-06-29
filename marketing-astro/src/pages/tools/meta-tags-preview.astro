@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Meta Tags Preview – Open Graph & SEO Card Simulator - SiteGPT" 
+  description="Preview how your website appears in Google Search results and social media cards. Free meta tags checker for Open Graph, Twitter Cards, and SEO titles."
+  softwareApplication={{ name: "Meta Tags Preview", applicationCategory: "Multimedia", operatingSystem: "All", price: "0.00", priceCurrency: "USD" }}
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-4xl bg-canvas border-b border-hairline">
+    <div class="absolute top-[-20%] left-1/4 w-[600px] h-[300px] mesh-gradient-backdrop opacity-40 rounded-full" />
+    <div class="max-w-[1400px] mx-auto px-lg relative z-10 flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center gap-xs px-xs py-xxs rounded-full bg-link-bg-soft border border-link/10 font-caption-mono text-link">
+        <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse" />
+        Meta Tags Preview
+      </div>
+      <h1 class="font-display-xl text-ink max-w-3xl">
+        Preview How Your Site Appears in Search & Social.
+      </h1>
+      <p class="font-body-lg text-body max-w-2xl">
+        Simulate Google Search result snippets and social media card previews. Check Open Graph, Twitter Cards, and meta descriptions before you publish.
+      </p>
+    </div>
+  </section>
+
+  <!-- Preview + Form Section -->
+  <section class="py-3xl bg-canvas-soft border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-lg grid grid-cols-1 lg:grid-cols-5 gap-xl">
+      <!-- Input Form -->
+      <div class="lg:col-span-2 flex flex-col gap-md">
+        <h2 class="font-display-md text-ink">Enter Your Meta Tags</h2>
+        <p class="font-body-sm text-body">Fill in the fields below to see a live preview. Sample content is shown as an illustration.</p>
+
+        <div class="flex flex-col gap-sm">
+          <label class="font-body-sm-strong text-ink">Page Title</label>
+          <input type="text" value="SiteGPT – AI-Powered SEO & PLG Audit Platform" readonly class="w-full px-sm py-xs rounded-xs border border-hairline bg-canvas text-ink font-body-sm outline-none cursor-not-allowed opacity-80" />
+        </div>
+        <div class="flex flex-col gap-sm">
+          <label class="font-body-sm-strong text-ink">Meta Description</label>
+          <textarea rows="3" readonly class="w-full px-sm py-xs rounded-xs border border-hairline bg-canvas text-ink font-body-sm outline-none resize-none cursor-not-allowed opacity-80">SiteGPT.ai scans your website for SEO, schema markup, and LLM scrapability. Get actionable insights to boost your AI search visibility and PLG conversion.</textarea>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <label class="font-body-sm-strong text-ink">Page URL</label>
+          <input type="text" value="https://plg-saas.com/tools/seo-audit-scanner" readonly class="w-full px-sm py-xs rounded-xs border border-hairline bg-canvas text-ink font-body-sm outline-none cursor-not-allowed opacity-80" />
+        </div>
+        <div class="flex flex-col gap-sm">
+          <label class="font-body-sm-strong text-ink">OG Image URL</label>
+          <input type="text" value="https://plg-saas.com/api/og?title=SiteGPT&domain=plg-saas.com" readonly class="w-full px-sm py-xs rounded-xs border border-hairline bg-canvas text-ink font-body-sm outline-none cursor-not-allowed opacity-80" />
+        </div>
+
+        <div class="flex items-center gap-sm pt-xs">
+          <span class="inline-flex items-center gap-xxs px-xs py-xxs rounded-full bg-warning-bg-soft border border-warning/10 font-caption-mono text-warning text-[11px]">
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" />
+            Static demo
+          </span>
+          <span class="text-caption text-mute">Enter your own values above to preview</span>
+        </div>
+      </div>
+
+      <!-- Preview Cards -->
+      <div class="lg:col-span-3 flex flex-col gap-lg">
+        <h2 class="font-display-md text-ink">Live Previews</h2>
+
+        <!-- Google Search Result Card -->
+        <div class="bg-canvas border border-hairline rounded-lg p-lg shadow-xs">
+          <div class="flex flex-col gap-xs">
+            <span class="font-caption-mono text-mute uppercase tracking-wider text-[11px]">Google Search Result</span>
+            <div class="border border-hairline rounded-sm p-md bg-canvas-soft max-w-[600px]">
+              <div class="flex items-center gap-xxs text-[12px] text-mute mb-xxs">
+                <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M8 3v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Sponsored</span>
+                <span class="opacity-50">&middot;</span>
+                <span>plg-saas.com</span>
+              </div>
+              <a href="#" class="block text-[14px] text-[#1a0dab] hover:underline leading-tight truncate">
+                SiteGPT – AI-Powered SEO & PLG Audit Platform
+              </a>
+              <div class="text-[12px] text-[#006621] leading-tight truncate">
+                https://plg-saas.com/tools/seo-audit-scanner
+              </div>
+              <p class="text-[13px] text-[#545454] leading-snug mt-xxs">
+                SiteGPT.ai scans your website for SEO, schema markup, and LLM scrapability. Get actionable insights to boost your AI search visibility and PLG conversion.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facebook / Open Graph Card -->
+        <div class="bg-canvas border border-hairline rounded-lg p-lg shadow-xs">
+          <div class="flex flex-col gap-xs">
+            <span class="font-caption-mono text-mute uppercase tracking-wider text-[11px]">Facebook / Open Graph Card</span>
+            <div class="border border-hairline rounded-sm overflow-hidden max-w-[500px] bg-canvas">
+              <div class="h-52 bg-gradient-to-br from-primary/20 to-link/20 flex items-center justify-center overflow-hidden">
+                <div class="text-center p-md">
+                  <div class="w-12 h-12 mx-auto mb-xs rounded-lg bg-primary/30 flex items-center justify-center">
+                    <span class="text-primary font-bold text-xl">S</span>
+                  </div>
+                  <p class="font-caption-mono text-mute text-[11px]">og:image preview</p>
+                  <p class="font-body-sm text-body text-[11px] mt-xxs">1200 x 630 recommended</p>
+                </div>
+              </div>
+              <div class="p-sm border-t border-hairline flex flex-col gap-xxs">
+                <span class="font-caption-mono text-mute text-[10px] uppercase tracking-wider">plg-saas.com</span>
+                <span class="font-body-sm-strong text-ink text-[13px] leading-snug">
+                  SiteGPT – AI-Powered SEO & PLG Audit Platform
+                </span>
+                <p class="font-body-sm text-body text-[12px] leading-snug line-clamp-2">
+                  SiteGPT.ai scans your website for SEO, schema markup, and LLM scrapability. Get actionable insights to boost your AI search visibility and PLG conversion.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Twitter Card -->
+        <div class="bg-canvas border border-hairline rounded-lg p-lg shadow-xs">
+          <div class="flex flex-col gap-xs">
+            <span class="font-caption-mono text-mute uppercase tracking-wider text-[11px]">Twitter / X Card</span>
+            <div class="border border-hairline rounded-sm overflow-hidden max-w-[500px] bg-canvas">
+              <div class="h-44 bg-gradient-to-br from-link/10 to-primary/10 flex items-center justify-center">
+                <div class="text-center p-md">
+                  <div class="w-10 h-10 mx-auto mb-xs rounded-full bg-link/20 flex items-center justify-center">
+                    <span class="text-link font-bold text-lg">S</span>
+                  </div>
+                  <p class="font-caption-mono text-mute text-[11px]">twitter:image preview</p>
+                  <p class="font-body-sm text-body text-[11px] mt-xxs">summary_large_image card</p>
+                </div>
+              </div>
+              <div class="p-sm flex flex-col gap-xxs">
+                <span class="font-body-sm-strong text-ink text-[13px] leading-snug">
+                  SiteGPT – AI-Powered SEO & PLG Audit Platform
+                </span>
+                <p class="font-body-sm text-body text-[12px] leading-snug line-clamp-2">
+                  SiteGPT.ai scans your website for SEO, schema markup, and LLM scrapability. Get actionable insights to boost your AI search visibility and PLG conversion.
+                </p>
+                <span class="font-caption-mono text-mute text-[10px]">plg-saas.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Educational Content -->
+  <section class="py-4xl bg-canvas">
+    <div class="max-w-[1400px] mx-auto px-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Why Meta Tags Matter for AI Search Indexing</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          Modern search engines — including Google, Bing AI, Perplexity, and ChatGPT Search — rely heavily on structured meta tags to understand and display your content. The <strong>title tag</strong> and <strong>meta description</strong> are primary signals for ranking snippets, while <strong>Open Graph</strong> and <strong>Twitter Card</strong> tags control how your content appears when shared on social platforms.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          For <strong>AI search engines</strong> and LLM-powered assistants, well-formed meta tags improve the likelihood that your brand is cited accurately. Missing or poorly written meta descriptions can result in auto-generated snippets that misrepresent your content, reducing click-through rates and brand authority.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <h3 class="font-display-md text-ink">Optimize for Social & AI Discovery</h3>
+        <p class="font-body-sm text-body leading-relaxed">
+          A complete <strong>meta tags strategy</strong> includes og:title, og:description, og:image, twitter:card, twitter:title, twitter:description, and twitter:image. These tags ensure consistent branding across Google Search, Facebook, Twitter/X, LinkedIn, Slack unfurls, and AI answer engines.
+        </p>
+        <p class="font-body-sm text-body leading-relaxed">
+          Use our <strong>meta tags preview tool</strong> to validate your tags before deployment. Combined with a full <strong>SEO audit scanner</strong>, you can catch indexing issues early and maintain strong visibility across both traditional search and generative AI platforms.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Tool Linking Cluster -->
+  <section class="py-xl bg-canvas-soft-2 border-t border-hairline">
+    <div class="max-w-[1400px] mx-auto px-lg flex flex-col sm:flex-row items-center justify-between gap-md text-caption text-mute">
+      <div class="font-caption-mono uppercase tracking-wider">Related Diagnostic Tools:</div>
+      <div class="flex flex-wrap gap-md font-body-sm">
+        <a href="/tools/seo-audit-scanner" class="text-body hover:text-link transition-colors">SEO Audit Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/citation-scanner" class="text-body hover:text-link transition-colors">AI Citation Scanner</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/keyword-deficit" class="text-body hover:text-link transition-colors">LLM Keyword Deficit Checker</a>
+        <span class="opacity-30">|</span>
+        <a href="/tools/semantic-auditor" class="text-body hover:text-link transition-colors">Semantic Structure Auditor</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

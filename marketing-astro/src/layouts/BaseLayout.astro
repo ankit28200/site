@@ -1,0 +1,167 @@
+---
+import '../../../config/global.css';
+import { useTranslations } from '../utils/translations';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl?: string;
+  softwareApplication?: {
+    name: string;
+    applicationCategory: string;
+    operatingSystem?: string;
+    price?: string;
+    priceCurrency?: string;
+  };
+}
+
+const { 
+  title, 
+  description, 
+  canonicalUrl = Astro.url.href, 
+  softwareApplication 
+} = Astro.props;
+
+const currentLocale = Astro.currentLocale || 'en';
+const t = useTranslations(currentLocale);
+
+// Fallbacks if not provided
+const pageTitle = title || t.metaTitle;
+const pageDesc = description || t.metaDesc;
+
+// Build dynamic OG Image endpoint using our Vercel OG structure
+const cleanDomain = Astro.url.hostname;
+const ogImageUrl = `https://plg-saas.com/api/og?title=${encodeURIComponent(pageTitle)}&domain=${encodeURIComponent(cleanDomain)}`;
+
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={canonicalUrl} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={pageTitle} />
+    <meta property="twitter:description" content={pageDesc} />
+    <meta property="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts Load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <!-- CSS Font overrides for Geist matching -->
+    <style is:global>
+      :root {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      body {
+        font-feature-settings: "ss01", "ss02";
+      }
+    </style>
+
+    <!-- Schema Injection -->
+    {softwareApplication && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": softwareApplication.name,
+        "operatingSystem": softwareApplication.operatingSystem || "All",
+        "applicationCategory": softwareApplication.applicationCategory || "BusinessApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": softwareApplication.price || "0.00",
+          "priceCurrency": softwareApplication.priceCurrency || "USD"
+        }
+      })} />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+  </head>
+  <body class="bg-canvas-soft text-ink font-body-md min-h-screen flex flex-col">
+    <!-- Header: Sticky navbar -->
+    <header class="sticky top-0 z-50 h-16 border-b border-hairline bg-canvas/80 backdrop-blur-md">
+      <div class="max-w-[1400px] h-full mx-auto px-lg flex items-center justify-between">
+        <a href={currentLocale === 'zh' ? '/zh' : '/'} class="flex items-center gap-xs font-display-sm text-ink hover:opacity-90">
+          <span class="w-6 h-6 bg-primary rounded-xs flex items-center justify-center text-on-primary font-bold text-sm">S</span>
+          <span class="tracking-tight">SiteGPT<span class="text-link">.ai</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-md font-body-sm text-body">
+          <a href="/tools/seo-audit-scanner" class="hover:text-ink transition-colors">Scanner</a>
+          <a href="/tools/schema-markup-generator" class="hover:text-ink transition-colors">Free Tools</a>
+          <a href={currentLocale === 'zh' ? '/zh/partners/agency' : '/partners/agency'} class="hover:text-ink transition-colors">{t.navPartners}</a>
+          <a href="/#pricing" class="hover:text-ink transition-colors">Pricing</a>
+        </nav>
+
+        <div class="flex items-center gap-xs">
+          <a href="https://plg-saas.com/app/login" class="h-7 px-sm bg-canvas text-ink border border-hairline font-body-sm-strong rounded-xs flex items-center hover:bg-canvas-soft-2 transition-colors">
+            Log In
+          </a>
+          <a href="https://plg-saas.com/app/signup" class="h-7 px-sm bg-primary text-on-primary font-body-sm-strong rounded-xs flex items-center hover:opacity-90 transition-opacity">
+            Sign Up
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-hairline bg-canvas py-4xl px-lg">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-lg">
+        <div class="flex flex-col gap-xs">
+          <div class="font-caption-mono text-mute uppercase tracking-wider">Product</div>
+          <a href="/tools/seo-audit-scanner" class="font-body-sm text-body hover:text-ink">AI Visibility Scanner</a>
+          <a href="/tools/schema-markup-generator" class="font-body-sm text-body hover:text-ink">Schema Generator</a>
+          <a href="/tools/meta-tags-preview" class="font-body-sm text-body hover:text-ink">Meta Tags Preview</a>
+          <a href="/tools/keyword-analyzer" class="font-body-sm text-body hover:text-ink">Keyword Analyzer</a>
+          <a href="/tools/page-speed-analyzer" class="font-body-sm text-body hover:text-ink">Page Speed Test</a>
+          <a href="/tools/robots-txt-tester" class="font-body-sm text-body hover:text-ink">Robots.txt Tester</a>
+          <a href="/tools/sitemap-xml-generator" class="font-body-sm text-body hover:text-ink">Sitemap Generator</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="font-caption-mono text-mute uppercase tracking-wider">Platform</div>
+          <a href="/#features" class="font-body-sm text-body hover:text-ink">Features</a>
+          <a href="/#pricing" class="font-body-sm text-body hover:text-ink">Pricing Plans</a>
+          <a href="/partners/agency" class="font-body-sm text-body hover:text-ink">Partner Program</a>
+          <a href="https://plg-saas.com/app/login" class="font-body-sm text-body hover:text-ink">Dashboard Login</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="font-caption-mono text-mute uppercase tracking-wider">Company</div>
+          <a href="/#about" class="font-body-sm text-body hover:text-ink">About Us</a>
+          <a href="/#faq" class="font-body-sm text-body hover:text-ink">FAQ</a>
+          <a href="mailto:hello@sitegpt.ai" class="font-body-sm text-body hover:text-ink">Contact</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="font-caption-mono text-mute uppercase tracking-wider">Legal</div>
+          <a href="/privacy-policy" class="font-body-sm text-body hover:text-ink">Privacy Policy</a>
+          <a href="/legal-terms" class="font-body-sm text-body hover:text-ink">Terms of Service</a>
+          <a href="/cookie-policy" class="font-body-sm text-body hover:text-ink">Cookie Policy</a>
+        </div>
+      </div>
+      <div class="max-w-[1400px] mx-auto mt-xl pt-lg border-t border-hairline flex flex-col md:flex-row items-center justify-between text-caption text-mute gap-xs">
+        <div>&copy; 2026 SiteGPT Inc. All rights reserved. Compliant with cross-border privacy standards.</div>
+        <div class="flex gap-sm">
+          <span>Global Region: USD</span>
+          <span>Domestic Region: RMB</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
